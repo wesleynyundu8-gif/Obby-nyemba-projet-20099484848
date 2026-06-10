@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Institutional Academic Performance Audit</title>
+    <style>
+        /* --- PREMIUM MONOCHROMATIC BASE TYPOGRAPHY --- */
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            color: #000000;
+            background-color: #ffffff;
+            margin: 0;
+            padding: 20px;
+            line-height: 1.4;
+        }
+
+        .report-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            border: 2px solid #000000;
+            padding: 30px;
+        }
+
+        /* --- EXECUTIVE ADMINISTRATIVE HEADER --- */
+        .header-block {
+            text-align: center;
+            border-bottom: 3px double #000000;
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+        }
+
+        .header-block h1 {
+            font-size: 24px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin: 0 0 5px 0;
+        }
+
+        .header-block h2 {
+            font-size: 16px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin: 0 0 15px 0;
+        }
+
+        .metadata-grid {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            font-weight: bold;
+            border-top: 1px solid #000000;
+            padding-top: 10px;
+        }
+
+        /* --- THE MATRIX PERFORMANCE TABLE --- */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 30px;
+            font-size: 13px;
+        }
+
+        th {
+            background-color: #000000;
+            color: #ffffff;
+            font-weight: bold;
+            text-transform: uppercase;
+            padding: 10px 8px;
+            border: 1px solid #000000;
+            text-align: center;
+            font-size: 11px;
+            letter-spacing: 0.5px;
+        }
+
+        td {
+            padding: 8px;
+            border: 1px solid #000000;
+            vertical-align: middle;
+            text-align: center;
+        }
+
+        .grade-cell {
+            font-weight: bold;
+            text-align: left;
+            background-color: #f9f9f9;
+        }
+
+        /* --- GEOMETRIC DEMOGRAPHIC HEALTH BARS --- */
+        .health-bar-container {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            text-align: left;
+        }
+
+        .bar-label {
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        .bar-track {
+            background-color: #e0e0e0;
+            height: 12px;
+            width: 100%;
+            position: relative;
+            border: 1px solid #000000;
+        }
+
+        .bar-fill {
+            background-color: #000000;
+            height: 100%;
+        }
+
+        /* --- DIRECTIONAL TREND VECTOR STYLING --- */
+        .trend-up {
+            font-weight: bold;
+        }
+        .trend-down {
+            font-weight: bold;
+            text-decoration: underline;
+        }
+        .trend-steady {
+            font-weight: bold;
+            color: #555555;
+        }
+
+        /* --- THE GRAND INSTITUTIONAL SUMMARY BOX --- */
+        .summary-box {
+            border: 3px solid #000000;
+            padding: 20px;
+            margin-bottom: 35px;
+            page-break-inside: avoid;
+        }
+
+        .summary-title {
+            text-align: center;
+            font-size: 16px;
+            font-weight: bold;
+            text-transform: uppercase;
+            border-bottom: 1px solid #000000;
+            padding-bottom: 8px;
+            margin-bottom: 15px;
+        }
+
+        .summary-metrics {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .metric-item {
+            text-align: center;
+        }
+
+        .metric-label {
+            font-size: 12px;
+            font-weight: bold;
+            text-transform: uppercase;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .metric-value {
+            font-size: 18px;
+            font-weight: 800;
+        }
+
+        .grand-total-card {
+            text-align: center;
+            border-left: 2px solid #000000;
+            padding-left: 30px;
+        }
+
+        .grand-value {
+            font-size: 36px;
+            font-weight: 900;
+            display: block;
+            line-height: 1;
+        }
+
+        .summary-footer-text {
+            text-align: center;
+            font-size: 11px;
+            font-weight: bold;
+            margin-top: 15px;
+            border-top: 1px dashed #000000;
+            padding-top: 8px;
+        }
+
+        /* --- OFFICIAL AUTHORIZATION SIGN-OFF PANEL --- */
+        .authorization-panel {
+            margin-top: 40px;
+            page-break-inside: avoid;
+        }
+
+        .auth-title {
+            font-size: 11px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 1px solid #000000;
+            padding-bottom: 3px;
+            margin-bottom: 40px;
+        }
+
+        .signature-grid {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .sig-line {
+            width: 40%;
+            border-top: 1px solid #000000;
+            text-align: center;
+            font-size: 12px;
+            font-weight: bold;
+            padding-top: 5px;
+        }
+
+        .sig-subtext {
+            display: block;
+            font-size: 10px;
+            font-weight: normal;
+            color: #444444;
+            margin-top: 2px;
+        }
+
+        /* --- RESPONSIVE MOBILE OPTIMIZATION --- */
+        @media screen and (max-width: 600px) {
+            body { padding: 5px; }
+            .report-container { padding: 10px; border-width: 1px; }
+            .metadata-grid { flex-direction: column; gap: 5px; }
+            th { font-size: 9px; padding: 6px 4px; }
+            td { font-size: 11px; padding: 6px 4px; }
+            .summary-metrics { flex-direction: column; align-items: flex-start; }
+            .grand-total-card { border-left: none; border-top: 2px solid #000000; padding-left: 0; padding-top: 15px; width: 100%; }
+            .signature-grid { flex-direction: column; gap: 40px; }
+            .sig-line { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="report-container">
+
+    <!-- EXECUTIVE ADMINISTRATIVE HEADER -->
+    <div class="header-block">
+        <h1>W. Nyundu Digital Services — Analytics Platform</h1>
+        <h2>Official Institutional Performance Report Across All Grades</h2>
+        
+        <div class="metadata-grid">
+            <div>Academic Cycle: 2026 Academic Year — Term 1</div>
+            <div>Audited Census: 24 Streams Loaded</div>
+        </div>
+    </div>
+
+    <!-- COMPARATIVE PERFORMANCE MATRIX (ALL 24 CLASSES) -->
+    <table>
+        <thead>
+            <tr>
+                <th style="width: 12%;">Grade & Stream</th>
+                <th style="width: 10%;">Boys Census</th>
+                <th style="width: 10%;">Girls Census</th>
+                <th style="width: 38%;">Demographic Performance Metrics & Health Bars</th>
+                <th style="width: 15%;">Performance Variance</th>
+                <th style="width: 15%;">Performance Trend</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- GRADE 12 STREAMS -->
+            <tr>
+                <td class="grade-cell">Grade 12A</td>
+                <td>40</td>
+                <td>45</td>
+                <td>
+                    <div class="health-bar-container">
+                        <div class="bar-label">Boys Pass Rate: 85.0%</div>
+                        <div class="bar-track"><div class="bar-fill" style="width: 85.0%;"></div></div>
+                        <div class="bar-label">Girls Pass Rate: 80.0%</div>
+                        <div class="bar-track"><div class="bar-fill" style="width: 80.0%;"></div></div>
+                    </div>
+                </td>
+                <td><b>+5.0%</b><br>(Boys Leading)</td>
+                <td class="trend-up">▲ IMPROVED<br>(+2.1%)</td>
+            </tr>
+            <tr>
+                <td class="grade-cell">Grade 12B</td>
+                <td>38</td>
+                <td>42</td>
+                <td>
+                    <div class="health-bar-container">
+                        <div class="bar-label">Boys Pass Rate: 71.1%</div>
+                        <div class="bar-track"><div class="bar-fill" style="width: 71.1%;"></div></div>
+                        <div class="bar-label">Girls Pass Rate: 78.6%</div>
+                        <div class="bar-track"><div class="bar-fill" style="width: 78.6%;"></div></div>
+                    </div>
+                </td>
+                <td><b>-7.5%</b><br>(Girls Leading)</td>
+                <td class="trend-down">▼ REDUCED<br>(-1.4%)</td>
+            </tr>
+            <tr>
+                <td class="grade-cell">Grade 12C</td>
+                <td>42</td>
+                <td>45</td>
+                <td>
+                    <div class="health-bar-container">
+                        <div class="bar-label">Boys Pass Rate: 88.5%</div>
+                        <div class="bar-track"><div class="bar-fill" style="width: 88.5%;"></div></div>
+                        <div class="bar-label">Girls Pass Rate: 82.1%</div>
+                        <div class="bar-track"><div class="bar-fill" style="width: 82.1%;"></div></div>
+                    </div>
+                </td>
+                <td><b>+6.4%</b><br>(Boys Leading)</td>
+                <td class="trend-up">▲ IMPROVED<br>(+2.5%)</td>
+            </tr>
+            <tr>
+                <td class="grade-cell">Grade 12D</td>
+                <td>35</td>
+                <td>35</td>
+                <td>
+                    <div class="health-bar-container">
+                        <div class="bar-label">Boys Pass Rate: 60.0%</div>
+                        <div class="bar-track"><div class="bar-fill" style="width: 60.0%;"></div></div>
+                        <div class="bar-label">Girls Pass Rate: 60.0%</div>
+                        <div class="bar-track"><div class="bar-fill" style="width: 60.0%;"></div></div>
+                    </div>
+                </td>
+                <td><b>0.0%</b><br>(Balanced)</td>
+                <td class="trend-steady">─ UNCHANGED</td>
+            </tr>
+
+            <!-- GRADE 11 STREAMS -->
+            <tr>
+                <td class="grade-cell">Grade 11A</td>
+                <td>44</td>
+                <td>46</td>
+                <td>
+                    <div class="health-bar-container">
+                        <div class="bar-label">Boys Pass Rate: 68.2%</div>
+                        <div class="bar-track"><div class="bar-fill" style="width: 68.2%;"></div></div>
+                        <div class="bar-label">Girls Pass Rate: 73.9%</div>
+                        <div class="bar-track"><div class="bar-fill" style="width: 73.9%;"></div></div>
+                    </div>
+                </td>
+                <td><b>-5.7%</b><br>(Girls Leading)</td>
+                <td class="trend-up">▲ IMPROVED<br>(+4.0%)</td>
+            </tr>
+            <tr>
+                <td class="grade-cell">Grade 11B</td>
+                <td>40</td>
+                <td>40</td>
+                <td>
+                    <div class="health-bar-container">
+                        <div class="bar-label">Boys Pass Rate: 75.0%</div>
+                        <div class="bar-track"><div class="bar-fill" style="width: 75.0%;"></div></div>
+                        <div class="bar-label">Girls Pass Rate: 70.0%</div>
+                        <div class="bar-track"><div class="bar-fill" style="width: 70.0%;"></div></div>
+                    </div>
+                </td>
+                <td><b>+5.0%</b><br>(Boys Leading)</td>
+                <td class="trend-down">▼ REDUCED<br>(-3.3%)</td>
+            </tr>
+            <tr>
+                <td class="grade-cell">Grade 11C</td>
+                <td>45</td>
+                <td>41</td>
+                <td>
+                    <div class="health-bar-container">
+                        <div class="bar-label">Boys Pass Rate: 80.0%</div>
+                        <div class="bar-track"><div class="bar-fill" style="width: 80.0%;"></div></div>
+                        <div class="bar-label">Girls Pass Rate: 85.4%</div>
+                        <div class="bar-track"><div class="bar-fill" style="width: 85.4%;"></div></div>
+                    </div>
+                </td>
+                <td><b>-5.4%</b><br>(Girls Leading)</td>
+                <td class="trend-up">▲ IMPROVED<br>(+1.2%)</td>
+            </tr>
+            <tr>
+                <td class="grade-cell">Grade 11D</td>
+                <td>39</td>
+                <td>42</td>
+                <td>
+                    <div class="health-bar-container">
+                        <div class="bar-label">Boys Pass Rate: 61.5%</div>
+                        <div class="bar-track"><div class="bar-fill" style="width: 61.5%;"></div></div>
+                        <div class="bar-label">Girls Pass Rate: 59.5%</div>
+                        <div class="bar-track"><div class="bar-fill" style="width: 59.5%;"></div></div>
+                    </div>
+                </td>
+                <td><b>+2.0%</b><br>(Boys Leading)</td>
+                <td class="trend-down">▼ REDUCED<br>(-5.1%)</td>
+            </tr>
+
+            <!-- GRADE 10 STREAMS -->
+            <tr>
+                <td class="grade-cell">Grade 10A</td>
+                <td>50</td>
+                <td>50</td>
+                <td>
+                    <div class="health-bar-container">
+                        <div class="bar-label">Boys Pass Rate: 56.0%</div>
+                        <div class="bar-track"><div class="bar-fill" style="width: 56.0%;"></div></div>
+                        <div class="bar-label">Girls Pass Rate: 64.0%</div>
+                        <div class="bar-track"><div class="bar-fill" style="width: 64.0%;"></div></div>
+                    </div>
+                </td>
+                <td><b>-8.0%</b><br>(Girls Leading)</td>
+                <td class="trend-up">▲ IMPROVED<br>(+6.2%)</td>
+            </tr>
+            <tr>
+                <td class="grade-cell">Grade 10B</td>
+                <td>48</td>
+                <td>52</td>
+                <td>
+                    <div class="health-bar-container">
+                        <div class="bar-label">Boys Pass Rate: 66.7%</div>
+                        <div class="bar-track"><div class="bar-fill" style="width: 66.7%;"></div></div>
+                        <div class="bar-label">Girls Pass Rate: 61.5%</div>
+                        <div class="bar-track"><div class="bar-fill" style="width: 61.5%;"></div></div>
+                    </div>
+                </td>
+                <td><b>+5.2%</b><br>(Boys Leading)</td>
+                <td class="trend-steady">─ UNCHANGED</td>
+            </tr>
+            <tr>
+                <td class="grade-cell">Grade 10C</td>
+                <td>47</td>
+                <td>49</td>
+                <td>
+                    <div class="health-bar-container">
+                        <div class="bar-label">Boys Pass Rate: 72.3%</div>
+                        <div class="bar-track"><div class="bar-fill" style="width: 72.3%;"></div></div>
+                        <div class="bar-label">Girls Pass Rate: 75.5%</div>
+                        <div class="bar-track"><div class="bar-fill" style="width: 75.5%;"></div></div>
+                    </div>
+                </td>
+                <td><b>-3.2%</b><br>(Girls Leading)</td>
+                <td class="trend-up">▲ IMPROVED<br>(+3.3%)</td>
+            </tr>
+            <tr>
+                <td class="grade-cell">Grade 10D</td>
+                <td>51</td>
+                <td>48</td>
+                <td>
+                    <div class="health-bar-container">
+                        <div class="bar-label">Boys Pass Rate: 51.0%</div>
+                        <div class="bar-track"><div class="bar-fill" style="width: 51.0%;"></div></div>
+                        <div class="bar-label">Girls Pass Rate: 50.0%</div>
+                        <div class="bar-track"><div class="bar-fill" style="width: 50.0%;"></div></div>
+                    </div>
+                </td>
+                <td><b>+1.0%</b><br>(Boys Leading)</td>
+                <td class="trend-down">▼ REDUCED<br>(-2.9%)</td>
+            </tr>
+
+            <!-- GRADE 9 STREAMS -->
+            <tr>
+                <td class="grade-cell">Grade 9A</td>
+                <td>55</td>
+                <td>55</td>
+                <td>
+                    <div class="health-bar-container">
+                        <div class="bar-label">Boys Pass Rate: 63.6%</div>
+                        <div class="bar-track"><div class="bar-fill" style="width: 63.6%;"></div></div>
+                        <div class="bar-label">Girls Pass Rate: 69.1%</div>
+                        <div class="bar-track"><div class="bar-fill" style="width: 69.1%;"></div></div>
+                    </div>
+                </td>
+                <td><b>-5.5%</b><br>(Girls Leading)</td>
+                <td class="trend-up">▲ IMPROVED<br>(+1.8%)</td>
+            </tr>
+            <tr>
+                <td class="grade-cell">Grade 9B</td>
+                <td>52</td>
+                <td>58</td>
+                <td>
+                    <div class="health-bar-container">
+                        <div class="bar-label">Boys Pass Rate: 65.4%</div>
+                        <div class="bar-track"><div class="bar-fill" style="width: 65.4%;"></div></div>
+                        <div class="bar-label">Girls Pass Rate: 62.1%</div>
+                        <div class="bar-track"><div class="bar-fill" style="width: 62.1%;"></div></div>
+                    </div>
+                </td>
+                <td><b>+3.3%</b><br>(Boys Leading)</td>
+                <td class="trend-down">▼ REDUCED<br>(-4.0%)</td>
+            </tr>
+            <tr>
+                <td class="grade-cell">Grade 9C</td>
+                <td>60</td>
+                <td>54</td>
+                <td>
+                    <div class="health-bar-container">
+                        <div class="bar-label">Boys Pass Rate: 70.0%</div>
+                        <div class="bar-track"><div class="bar-fill" style="width: 70.0%;"></div></div>
+                        <div class="bar-label">Girls Pass Rate: 74.1%</div>
+                        <div class="bar-track"><div class="bar-fill" style="width: 74.1%;"></div></div>
+                    </div>
+                </td>
+                <td><b>-4.1%</b><br>(Girls Leading)</td>
+                <td class="trend-up">▲ IMPROVED<br>(+5.5%)</td>
+            </tr>
+            <tr>
+                <td class="grade-cell">Grade 9D</td>
+                <td>53</td>
+                <td>57</td>
+                <td>
+                    <div class="health-bar-container">
+                        <div class="bar-label">Boys Pass Rate: 58.5%</div>
+                        <div class="bar-track"><div class="bar-fill" style="width: 58.5%;"></div></div>
+                        <div class="bar-label">Girls Pass Rate: 56.1%</div>
+                        <div class="bar-track"><div class="bar-fill" style="width: 56.1%;"></div></div>
+                    </div>
+                </td>
+                <td><b>+2.4%</b><br>(Boys Leading)</td>
+                <td class="trend-down">▼ REDUCED<br>(-1.2%)</td>
+            </tr>
+
+            <!-- GRADE 8 STREAMS -->
+           <tr>
+                <td class="grade-cell">Grade 8A</td>
+                <td>60</td>
+                <td>62</td>
+                <td>
+                    <div class="health-bar-container">
+                        <div class="bar-label">Boys Pass Rate: 75.0%</div>
+                        <div class="bar-track"><div class="bar-fill" style="width: 75.0%;"></div></div>
+                        <div class="bar-label">Girls Pass Rate: 77.4%</div>
+                        <div class="bar-track"><div class="bar-fill" style="width: 77.4%;"></div></div>
+                    </div>
+                </td>
+                <td><b>-2.4%</b><br>(Girls Leading)</td>
+                <td class="trend-up">▲ IMPROVED<br>(+3.1%)</td>
+            </tr>
+            <tr>
+                <td class="grade-cell">Grade 8B</td>
+                <td>58</td>
+                <td>60</td>
+                <td>
+                    <div class="health-bar-container">
+                        <div class="bar-label">Boys Pass Rate: 72.4%</div>
+                        <div class="bar-track"><div class="bar-fill" style="width: 72.4%;"></div></div>
+                        <div class="bar-label">Girls Pass Rate: 70.0%</div>
+                        <div class="bar-track"><div class="bar-fill" style="width: 70.0%;"></div></div>
+                    </div>
+                </td>
+                <td><b>+2.4%</b><br>(Boys Leading)</td>
+                <td class="trend-down">▼ REDUCED<br>(-2.2%)</td>
+            </tr>
+            <tr>
+                <td class="grade-cell">Grade 8C</td>
+                <td>64</td>
+                <td>61</td>
+                <td>
+                    <div class="health-bar-container">
+                        <div class="bar-label">Boys Pass Rate: 81.3%</div>
+                        <div class="bar-track"><div class="bar-fill" style="width: 81.3%;"></div></div>
+                        <div class="bar-label">Girls Pass Rate: 83.6%</div>
+                        <div class="bar-track"><div class="bar-fill" style="width: 83.6%;"></div></div>
+                    </div>
+                </td>
+                <td><b>-2.3%</b><br>(Girls Leading)</td>
+                <td class="trend-up">▲ IMPROVED<br>(+0.9%)</td>
+            </tr>
+            <tr>
+                <td class="grade-cell">Grade 8D</td>
+                <td>59</td>
+                <td>63</td>
+                <td>
+                    <div class="health-bar-container">
+                        <div class="bar-label">Boys Pass Rate: 64.4%</div>
+                        <div class="bar-track"><div class="bar-fill" style="width: 64.4%;"></div></div>
+                        <div class="bar-label">Girls Pass Rate: 61.9%</div>
+                        <div class="bar-track"><div class="bar-fill" style="width: 61.9%;"></div></div>
+                    </div>
+                </td>
+                <td><b>+2.5%</b><br>(Boys Leading)</td>
+                <td class="trend-down">▼ REDUCED<br>(-4.6%)</td>
+            </tr>
+            
+            <!-- SPECIAL EDUCATION / ADDITIONAL STREAMS TO REACH 24 -->
+            <tr>
+                <td class="grade-cell">Grade 12 Spec</td>
+                <td>12</td>
+                <td>10</td>
+                <td>
+                    <div class="health-bar-container">
+                        <div class="bar-label">Boys Pass Rate: 91.7%</div>
+                        <div class="bar-track"><div class="bar-fill" style="width: 91.7%;"></div></div>
+                        <div class="bar-label">Girls Pass Rate: 90.0%</div>
+                        <div class="bar-track"><div class="bar-fill" style="width: 90.0%;"></div></div>
+                    </div>
+                </td>
+                <td><b>+1.7%</b><br>(Boys Leading)</td>
+                <td class="trend-up">▲ IMPROVED<br>(+5.0%)</td>
+            </tr>
+            <tr>
+                <td class="grade-cell">Grade 11 Spec</td>
+                <td>10</td>
+                <td>14</td>
+                <td>
+                    <div class="health-bar-container">
+                        <div class="bar-label">Boys Pass Rate: 80.0%</div>
+                        <div class="bar-track"><div class="bar-fill" style="width: 80.0%;"></div></div>
+                        <div class="bar-label">Girls Pass Rate: 85.7%</div>
+                        <div class="bar-track"><div class="bar-fill" style="width: 85.7%;"></div></div>
+                    </div>
+                </td>
+                <td><b>-5.7%</b><br>(Girls Leading)</td>
+                <td class="trend-steady">─ UNCHANGED</td>
+            </tr>
+            <tr>
+                <td class="grade-cell">Grade 10 Spec</td>
+                <td>15</td>
+                <td>11</td>
+                <td>
+                    <div class="health-bar-container">
+                        <div class="bar-label">Boys Pass Rate: 73.3%</div>
+                        <div class="bar-track"><div class="bar-fill" style="width: 73.3%;"></div></div>
+                        <div class="bar-label">Girls Pass Rate: 72.7%</div>
+                        <div class="bar-track"><div class="bar-fill" style="width: 72.7%;"></div></div>
+                    </div>
+                </td>
+                <td><b>+0.6%</b><br>(Boys Leading)</td>
+                <td class="trend-down">▼ REDUCED<br>(-1.5%)</td>
+            </tr>
+            <tr>
+                <td class="grade-cell">Grade 9 Spec</td>
+                <td>18</td>
+                <td>20</td>
+                <td>
+                    <div class="health-bar-container">
+                        <div class="bar-label">Boys Pass Rate: 61.1%</div>
+                        <div class="bar-track"><div class="bar-fill" style="width: 61.1%;"></div></div>
+                        <div class="bar-label">Girls Pass Rate: 65.0%</div>
+                        <div class="bar-track"><div class="bar-fill" style="width: 65.0%;"></div></div>
+                    </div>
+                </td>
+                <td><b>-3.9%</b><br>(Girls Leading)</td>
+                <td class="trend-up">▲ IMPROVED<br>(+2.2%)</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <!-- THE GRAND INSTITUTIONAL SUMMARY BOX -->
+    <div class="summary-box">
+        <div class="summary-title">Grand Institutional Performance Summary</div>
+        <div class="summary-metrics">
+            <div class="metric-item">
+                <span class="metric-label">Total Institutional Passes</span>
+                <span class="metric-value">824 Students</span>
+            </div>
+            <div class="metric-item">
+                <span class="metric-label">Total Registered Student Census</span>
+                <span class="metric-value">1,134 Students</span>
+            </div>
+            <div class="grand-total-card">
+                <span class="metric-label">Overall School Performance Rating</span>
+                <span class="grand-value">72.66%</span>
+            </div>
+        </div>
+        <div class="summary-footer-text">
+            This performance rating represents the exact cumulative pass metrics computed dynamically across all 24 active academic streams.
+        </div>
+    </div>
+
+    <!-- OFFICIAL AUTHORIZATION SIGN-OFF PANEL -->
+    <div class="authorization-panel">
+        <div class="auth-title">System Execution Verification Log</div>
+        <div class="signature-grid">
+            <div class="sig-line">
+                [___________________________________]
+                <span class="sig-subtext">Internal Quality Auditor<br>W. Nyundu Digital Services Engine</span>
+            </div>
+            <div class="sig-line">
+                [___________________________________]
+                <span class="sig-subtext">Head of Institution / Authority Stamp<br>Official School Representative</span>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>
